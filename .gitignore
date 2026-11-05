@@ -2,4 +2,5 @@
 *.out
 pwman
 vault.bin
+vault.bin.tmp-*
 .vscode/
