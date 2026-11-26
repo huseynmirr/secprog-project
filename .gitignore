@@ -3,4 +3,8 @@
 pwman
 vault.bin
 vault.bin.tmp-*
+pwman.log
+tests/test_unit
+tests/*.bin
+tests/*.log
 .vscode/

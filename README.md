@@ -5,8 +5,9 @@ unlocked by one master password. Built for the Secure Programming course
 (ICS0022).
 
 See [DESIGN.md](./DESIGN.md) for the architecture and threat model
-(Checkpoint 1), and [PROGRESS.md](./PROGRESS.md) for what's implemented so
-far and known limitations (Checkpoint 2).
+(Checkpoint 1), [PROGRESS.md](./PROGRESS.md) for Checkpoint 2's progress
+note, and [REPORT.md](./REPORT.md) for the full project report
+(Introduction, Implementation, Security Analysis, Conclusion — Checkpoint 3).
 
 ## Commands
 
@@ -47,7 +48,22 @@ This produces a `pwman` binary in the project root.
 ```
 
 The vault is stored as `vault.bin` in the current directory, created with
-`0600` permissions (owner read/write only).
+`0600` permissions (owner read/write only). A structured event log is
+written to `pwman.log` (also `0600`) alongside it — see REPORT.md,
+Section 2.3, for what is and isn't logged.
+
+## Tests
+
+```bash
+make test
+```
+
+Builds and runs the unit test suite (`tests/test_unit.c` — encryption/
+decryption correctness, tamper detection, authentication failure paths,
+input-validation edge cases) and the CLI integration suite
+(`tests/test_cli.sh` — exercises the real `pwman` binary end to end,
+including an automated check that no secret ever appears in the log
+file). Expect `45/45` and `27/27` checks passing.
 
 ## Clean
 
@@ -55,10 +71,13 @@ The vault is stored as `vault.bin` in the current directory, created with
 make clean
 ```
 
-Removes build artifacts and any local `vault.bin`.
+Removes build artifacts, the test binary, and any local `vault.bin` /
+`pwman.log`.
 
 ## Status
 
 - Checkpoint 1: architecture + threat model — done (DESIGN.md)
 - Checkpoint 2: core requirements implemented — done (see PROGRESS.md)
-- Checkpoint 3: not started
+- Checkpoint 3: near-final state — done (see REPORT.md): secure memory
+  handling, full input validation, structured logging, per-user access
+  control, and a passing automated test suite
