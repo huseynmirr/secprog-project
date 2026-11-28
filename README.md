@@ -6,8 +6,12 @@ unlocked by one master password. Built for the Secure Programming course
 
 See [DESIGN.md](./DESIGN.md) for the architecture and threat model
 (Checkpoint 1), [PROGRESS.md](./PROGRESS.md) for Checkpoint 2's progress
-note, and [REPORT.md](./REPORT.md) for the full project report
-(Introduction, Implementation, Security Analysis, Conclusion — Checkpoint 3).
+note, [REPORT.md](./REPORT.md) for the Checkpoint 3 draft report, and
+[FINAL_REPORT.md](./FINAL_REPORT.md) / `FINAL_REPORT.pdf` for the final
+submission's full report (Introduction, Implementation, Security
+Analysis, Testing and Results, Conclusion, References). See
+[PRESENTATION_NOTES.md](./PRESENTATION_NOTES.md) for the final
+presentation plan and live-demo script.
 
 ## Commands
 
@@ -81,3 +85,7 @@ Removes build artifacts, the test binary, and any local `vault.bin` /
 - Checkpoint 3: near-final state — done (see REPORT.md): secure memory
   handling, full input validation, structured logging, per-user access
   control, and a passing automated test suite
+- Final submission: done (see FINAL_REPORT.md / FINAL_REPORT.pdf) —
+  thesis-formatted final report with references, test results, and a
+  final security analysis; see PRESENTATION_NOTES.md for the final
+  presentation plan
